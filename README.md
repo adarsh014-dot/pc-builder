@@ -40,6 +40,8 @@ or short-circuiting. Consequences that matter:
 
 | Rule id | Kind | Check |
 | --- | --- | --- |
+| `missing-cooler` | warning | A CPU is selected but no cooler is |
+| `missing-psu` | warning | Parts that draw power are selected but no PSU is |
 | `cpu-socket` | error | CPU socket matches motherboard socket |
 | `ram-type` | error | DDR4 / DDR5 generation matches the board |
 | `ram-slots` | error | Module count fits the board's slots |
@@ -73,7 +75,7 @@ npm test         # 21 unit tests
 src/
   data/parts.ts        static catalogue: CPUs, boards, memory, GPUs, coolers, PSUs, cases, drives
   lib/compat.ts        the rule engine — pure, no React
-  lib/compat.test.ts   18 tests covering every rule and the power maths
+  lib/compat.test.ts   23 tests covering every rule and the power maths
   App.test.tsx         3 render tests: the app mounts and paints its default state
   App.tsx              UI: part pickers + live verdict panel
 ```

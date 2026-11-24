@@ -115,6 +115,27 @@ describe('checkBuild — soft warnings', () => {
     expect(hit?.severity).toBe('warning');
   });
 
+  it('warns when a CPU is selected but no cooler is', () => {
+    const b = good();
+    delete b.cooler;
+    expect(rules(b)).toContain('missing-cooler');
+    expect(verdict(checkBuild(b))).toBe('warn');
+
+    // CPU alone on an empty build — the reachable partial state
+    const cpuOnly: Build = { cpu: byId(cpus, 'cpu-7600') };
+    expect(rules(cpuOnly)).toContain('missing-cooler');
+  });
+
+  it('warns when parts that draw power are selected but no PSU is', () => {
+    const b = good();
+    delete b.psu;
+    expect(rules(b)).toContain('missing-psu');
+    expect(verdict(checkBuild(b))).toBe('warn');
+
+    // an empty build has nothing to power, so still no noise
+    expect(checkBuild({})).toEqual([]);
+  });
+
   it('reports every issue at once instead of stopping at the first', () => {
     const b: Build = {
       cpu: byId(cpus, 'cpu-12400f'),

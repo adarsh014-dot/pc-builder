@@ -53,6 +53,16 @@ export function checkBuild(build: Build): Issue[] {
 
   const { cpu, motherboard, ram, gpu, cooler, psu, pcCase, storage } = build;
 
+  // --- essential parts missing while others are selected --------------------
+  // A CPU with no cooler overheats, and anything that draws power needs a PSU.
+  // Only flagged once something relevant is picked — an empty build stays quiet.
+  if (cpu && !cooler) {
+    add('warning', 'missing-cooler', `${cpu.name} is selected, but no cooler is. The CPU needs active cooling to run under load.`);
+  }
+  if ((cpu || gpu || motherboard) && !psu) {
+    add('warning', 'missing-psu', 'No power supply is selected. The build needs a PSU before it will power on.');
+  }
+
   // --- CPU / motherboard -------------------------------------------------
   if (cpu && motherboard && cpu.socket !== motherboard.socket) {
     add(
